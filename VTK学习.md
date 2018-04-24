@@ -11,3 +11,5 @@ export PATH=$PATH:/home/hejinchan/VTK-USE/VTK-build
 （3）VTK学习资料：
 
 https://lorensen.github.io/VTKExamples/site/Cxx/#hello-world
+
+* [[学习资料与信息整合]]
