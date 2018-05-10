@@ -1,0 +1,11 @@
+提供平台独立的响应鼠标、键盘和时钟事件的交互机制，通过VTK的观察者/命令模式将监听到的特定平台的鼠标、键盘和时钟事件交由vtkInteractorObserver或其子类，如vtkInteractorStyle进行处理。vtkInteractorStyle等监听这些消息并进行处理以完成旋转、拉伸和缩放等运动控制。
+
+vtkRenderWindowInteractor会自动建立一个默认的3D场景交互器样式（Interactor Style）：vtkInteractorStyleSwitch，当然也可以选择其他交互器样式或者创建自己的交互器样式，如本例中使用的vtkInteractorStyleTrackballCamera。
+
+vtkRenderWindowInteractor：：SetRenderWindow（）：该方法用于设置渲染窗口，消息是通过渲染窗口捕获到的，所以必须给交互器对象设置渲染窗口。
+
+vtkRenderWindowInteractor：：SetInteractorStyle（）：该方法用于定义交互器样式，默认的交互器样式为vtkInteractorStyleSwitch。
+
+vtkRenderWindowInteractor：：Initialize（）：该方法表示为处理窗口事件做准备，交互器工作之前必须先调用这个方法进行初始化。
+
+vtkRenderWindowInteractor：：Start（）：该方法表示开始进入时间响应循环，交互器处于等待状态，等待用户交互事件的发生。进入事件响应循环之前必须先调用Initialize（）方法。
