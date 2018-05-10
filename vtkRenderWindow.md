@@ -1,0 +1,7 @@
+将操作系统与VTK渲染引擎连接到一起。不同平台下的vtkRenderWindow子类负责管理本地计算机系统中窗口创建和渲染过程。当使用VTK开发应用程序时，只需要使用平台无关的vtkRendererWindow类，运行时，系统会自动替换为平台相关的vtkRendererWindow子类。
+
+比如，Windows下运行上述的VTK程序，实际创建的是vtkWin32OpenGLRenderWindow（vtkRenderWindow的子类）对象。vtkRenderWindow中包含了vtkRenderer集合、渲染参数，如立体显示（Stereo）、反走样、运动模糊（Motion Blur）和焦点深度（Focal Depth）等。
+
+vtkRenderWindow：：AddRenderer（）：该方法用于加入vtkRender对象。
+
+vtkRenderWindow：：SetSize（）：该方法是从vtkRenderWindow的父类vtkWindow继承过来的，用于设置窗口的大小，以像素为单位。
