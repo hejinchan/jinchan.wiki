@@ -1,1 +1,13 @@
-该类派生自vtkProp类，渲染场景中数据的可视化表达通过vtkProp的子类负责。
+该类派生自vtkProp类，渲染场景中数据的可视化表达通过vtkProp的子类负责。比如该示例要渲染一个柱体，柱体的数据类型是vtkPolyData，数据要在场景中渲染时，不是直接把数据加入渲染场景，而是以vtkProp的形式存在于渲染场景中。
+
+三维空间中渲染对象最常用的vtkProp子类有vtkActor（表达场景中的几何数据）和vtkVolume（表达场景中的体数据）;
+
+二维空间中的数据则是用vtkActor2D表达：vtkProp子类负责确定渲染场景中对象的位置、大小和方向等信息;
+
+Prop依赖于两个对象：一个是Mapper（vtkMapper）对象，负责存放数据和渲染信息;另一个是属性（vtkProperty）负责控制颜色、不透明度等参数。另外vtkActor中还可以设置纹理（vtkTexture）对象，用于纹理贴图。
+
+VTK定义了大量的Prop类，如vtkImageActor（负责图像显示）和vtkPieChartActor（用于创建数组数据的饼图可视化表达式）。其中有些Prop内部直接包括了控制显示的参数和待渲染数据的索引，因此并不需要额外的Property和Mapper对象，例如vtkAxisActor。
+
+vtkActor的子类vtkFollower可以自动更新方向信息使其始终面向一个特定的相机，这样无论怎样旋转该对象都是都是可见的，例如三维场景中的广告板或者文本。vtkActor的子类vtkLODActor可以自动改变自身的几何表达形式来实现所需的交互帧率。vtkAssembly建立了各个Actor的层次结构以便在整个结构平移、旋转或缩放等变换时能够更合理地进行控制。
+
+vtkActor：：SetMapper（）：该方法用于设置生成几何图元的Mapper，即连接一个Actor到可视化管线的末端（Mapper是可视化管线的末端）。
