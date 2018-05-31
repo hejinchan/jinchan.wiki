@@ -1,2 +1,1 @@
-# numpy安装
-```bash
+* [[anaconda python]]
