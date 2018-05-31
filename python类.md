@@ -1,2 +1,3 @@
 * [[anaconda python]]
-* [[一些计算包]]
+* [[numpy]]
+* [[sklearn]]
